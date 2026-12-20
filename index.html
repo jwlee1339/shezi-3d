@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>河水也會倒著流嗎？｜社子島 3D 水環境探索</title>
+<style>
+*{box-sizing:border-box} :root{--sea:#061c29;--mint:#86f4dc;--dim:#bad2dc;--pad:clamp(28px,5.6vw,124px);color-scheme:dark}
+html,body,h1,h2,h3,p{margin:0}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--sea);color:#f7faf9;font-weight:500}
+button,input{font:inherit}button{background:none;color:inherit;border:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;padding:0;transition:background .18s,transform .18s,opacity .18s,border-color .18s}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #f5d88d;outline-offset:5px}
+svg{display:block;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}
+.landing{height:max(690px,100svh);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#051c2a,#082533)}
+.photo{position:absolute;right:-1vw;top:0;width:79%;height:84%;pointer-events:none;z-index:-3}
+.photo img,.visual{display:block;width:100%;height:100%;object-fit:cover}
+.photo img{object-position:50% 73%;filter:saturate(1.03) contrast(1.04)}
+.landing:before,.landing:after{content:"";inset:0;position:absolute;pointer-events:none;z-index:-2;background:linear-gradient(90deg,#061c29 0%,#061c29 22%,rgba(6,28,41,.93) 27%,rgba(5,27,41,.58) 38%,rgba(5,27,41,.07) 61%,rgba(5,27,41,.04) 91%,rgba(5,27,41,.11))}
+.landing:after{background:linear-gradient(180deg,#03182699 0%,transparent 23%,transparent 51%,#061c2959 65%,#061c29 84%)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:clamp(22px,4vh,46px) var(--pad) 0;position:relative;z-index:5;gap:10px}
+.brand{display:flex;align-items:center;gap:13px;font-size:21px;font-weight:800;letter-spacing:2px;white-space:nowrap}
+.brand svg{color:var(--mint);width:45px;height:37px;stroke-width:3.4}
+.tools{display:flex;align-items:center;gap:12px}
+.glass{border:1px solid #ebffff54;background:#04192369;backdrop-filter:blur(14px);border-radius:50px;height:44px;min-width:44px;font-size:15px;font-weight:600}
+.glass.words{padding:0 19px}.glass:hover,.pin:hover span{background:#0a3346e0;border-color:#bffff8}
+.intro{position:absolute;top:42%;left:var(--pad);transform:translateY(-50%)}
+.kicker{display:flex;gap:12px;align-items:center;color:var(--mint);font-size:clamp(15px,1.24vw,20px);letter-spacing:.16em;font-weight:700}
+.kicker svg{width:28px;height:24px;stroke-width:2.5}
+h1{font-size:clamp(62px,min(6.5vw,10vh),125px);line-height:1.16;letter-spacing:.015em;font-weight:900;margin:clamp(15px,2vh,26px) 0 0}
+h1 span{color:var(--mint)}
+.tagline{font-size:clamp(16px,1.4vw,23px);font-weight:400;letter-spacing:.04em;line-height:1.7;margin-top:clamp(14px,2.5vh,27px);color:#e5f0f4}
+.launch{margin-top:clamp(22px,3.7vh,44px);display:flex;align-items:center;gap:21px}
+.primary{background:var(--mint);color:#042b34;font-size:18px;font-weight:800;padding:0 28px;height:58px;border-radius:100px;gap:12px;letter-spacing:1px}
+.primary:hover,.play:hover{background:#bbfff2;transform:translateY(-2px)}
+.length{font-size:16px;display:flex;align-items:center;gap:8px;color:#daedf0;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.length svg{width:19px;opacity:.87}
+.pin{position:absolute;display:flex;align-items:center;flex-direction:column;transform:translate(-50%,calc(-100% + 6px));gap:0;pointer-events:auto;z-index:2;white-space:nowrap}
+.pin span{background:#062437d9;border-radius:8px;border:1px solid #e3fffe82;box-shadow:0 3px 14px #00152147;color:#fff;padding:6px 13px;font-size:clamp(14px,1.14vw,19px);font-weight:650;letter-spacing:.12em;backdrop-filter:blur(8px)}
+.pin.main span{background:var(--mint);color:#072d36;border-color:var(--mint)}
+.pin i{width:1.5px;height:clamp(22px,4.3vh,49px);background:#fff}
+.pin:after{content:"";width:10px;height:10px;background:white;border-radius:50%;box-shadow:0 0 0 6px #ffffff45,0 0 0 7px #ffffff9c}
+.pin.main:after{background:var(--mint);box-shadow:0 0 0 7px #71ffe364,0 0 0 8px #95ffecb3}
+.pin.main i{background:var(--mint)}
+.chapterBox{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(24px,5vh,64px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.row h2{letter-spacing:.1em;font-size:18px;font-weight:700}
+.trackline{flex:auto;height:1px;background:#ffffff33}
+.chapters{margin-top:16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,28px)}
+.tile{position:relative;height:clamp(111px,min(16.5vh,10.1vw),211px);border-radius:14px;background-color:#0c3344;border:1px solid #dff4ff38;overflow:hidden;display:flex;align-items:end;justify-content:start;text-align:left;padding:clamp(12px,1.28vw,26px);isolation:isolate}
+.tile img,.tile:after{width:100%;height:100%;object-fit:cover;inset:0;position:absolute;z-index:-2;transition:transform .4s}
+.tile:after{content:"";background:linear-gradient(180deg,#001b2f35 5%,#01192e16 27%,#001424ee);z-index:-1}
+.tile:hover{transform:translateY(-4px);border-color:var(--mint)}
+.tile:hover img{transform:scale(1.06)}
+.tile b{font-size:clamp(16px,1.4vw,25px);letter-spacing:.045em;font-weight:700;text-shadow:0 1px 6px #00131f}
+.tile small{font-family:Arial,sans-serif;position:absolute;top:13px;left:15px;font-size:14px;background:#001928b5;backdrop-filter:blur(5px);padding:4px 8px;border-radius:7px;letter-spacing:1px;color:white;font-weight:600}
+.tile svg{margin-left:auto;width:19px;height:24px}
+.tile:hover svg{color:var(--mint)}
+.player{height:100dvh;position:relative;overflow:hidden;background:#031926}
+.world,.still,.matte,.stage{position:absolute;inset:0}
+.world{overflow:hidden}.world .visual{position:absolute;inset:0;object-position:center}
+.stage{background:#07384a}.matte{background:linear-gradient(180deg,#021320b8,transparent 36%,transparent 49%,#00141dac 77%,#021926f9 100%);pointer-events:none}
+.player .topbar{padding-top:24px}
+.back{padding:0 15px}.back svg{width:19px}
+.sceneTitle{position:absolute;left:var(--pad);top:calc(74px + 3vh);text-shadow:0 2px 12px #0009;pointer-events:none}
+.sceneTitle h2{font-size:clamp(29px,3vw,62px);line-height:1.25;font-weight:800}
+.sect{font:700 16px Arial;letter-spacing:2px;color:var(--mint);margin-bottom:8px}
+.mark{position:absolute;top:calc(74px + 3vh);right:var(--pad);border-radius:12px;background:#061f30de;padding:10px 15px;font-size:15px;font-weight:600;line-height:1.6;max-width:39%}
+.mark strong{display:block;font-size:18px;color:#92e4ff}.mark strong.rev{color:#ffc384}
+.mark small{font-size:13px;color:#d4e7ed;display:block}
+.bottom{position:absolute;bottom:0;left:0;right:0;padding:0 var(--pad) 18px;pointer-events:none}
+.bottom>*{pointer-events:auto}
+.caption{min-height:59px;text-align:center;margin:0 auto 3.4vh;max-width:1000px;pointer-events:none}
+.caption span{display:inline-block;background:#001723d9;font-size:clamp(21px,2vw,36px);line-height:1.55;font-weight:650;padding:9px 22px;letter-spacing:.045em;border-radius:12px}
+.seek{height:30px;position:relative;display:flex;align-items:center;margin-top:6px}
+.rail{height:5px;background:#ecffff52;border-radius:8px;position:relative;width:100%}
+.progress{height:100%;background:var(--mint);border-radius:10px}.rail::after{content:"";position:absolute;left:var(--done);top:50%;width:14px;height:14px;transform:translate(-50%,-50%);background:var(--mint);border-radius:50%}
+.rail i{position:absolute;width:3px;height:100%;background:#062234;top:0}
+.seek input,.swiper input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;border:0;cursor:pointer}
+.seek:focus-within,.swiper:focus-within{outline:2px solid var(--mint)}
+.controls,.grp{display:flex;align-items:center;gap:clamp(8px,1.25vw,28px)}
+.controls{justify-content:space-between}
+.control{height:42px;min-width:38px;color:white;line-height:1;border-radius:9px}
+.control:hover{background:#ffffff21}
+.control svg{width:24px;height:24px}
+.play{background:var(--mint);color:#052739;border-radius:100px;width:50px;height:50px}
+.play svg{width:22px;height:22px}
+.clock{font-family:Arial,monospace;font-variant-numeric:tabular-nums;font-size:16px;margin-left:8px;white-space:nowrap}
+#rate{width:58px;font-size:16px}#cc[aria-pressed=true]{color:var(--mint)}
+.toc{display:flex;gap:0;justify-content:space-between}
+.toc button{font-size:15px;color:#e4f1fa;padding:5px 0;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.toc .active,.toc button:hover{color:var(--mint)}
+.toc small{font:600 13px Arial;opacity:.82}
+.credits{font-size:11px;font-weight:400;color:#acc0cc;text-align:right;margin-top:9px}
+.swiper{position:absolute;inset:0;--pct:45%}
+.swiper input{cursor:ew-resize}
+#oldbed{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+.split{height:100%;position:absolute;left:var(--pct);width:2px;background:white;pointer-events:none}
+.knob{position:absolute;top:47%;transform:translate(-50%,-50%);background:#fff;color:#07394a;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 14px #0003}
+.swiper b{position:absolute;top:46%;padding:6px 13px;border-radius:9px;background:#032437ce;font-size:15px;pointer-events:none}.oldlab{left:5%}.newlab{right:5%}
+dialog{color:#f0fbfd;background:#0a2937;border:1px solid #4b6672;padding:0;width:min(610px,92vw);max-height:85dvh;border-radius:22px;box-shadow:0 30px 110px #0006;overscroll-behavior:contain}
+dialog::backdrop{background:#00121eba;backdrop-filter:blur(8px)}
+.dhead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0a2937;padding:18px 26px;border-bottom:1px solid #ffffff23;z-index:1}
+.dhead h2{font-size:22px}.dhead .glass{height:39px;min-width:39px}
+.dbody{padding:24px 26px 30px}
+.dbody p{line-height:1.85;font-size:17px;font-weight:400;color:#d6ebee}
+.dbody h3,.dbody h2{line-height:1.5;margin-bottom:12px}.dbody h3 button{font-size:19px;color:var(--mint)}
+.dbody section+section{margin-top:24px;border-top:1px solid #ffffff22;padding-top:22px}
+.dbody .source{font-size:13px;color:var(--dim);margin-top:22px}.dbody .primary{margin-top:20px;height:46px;font-size:16px}
+.answer{width:100%;border:1px solid #68818b;border-radius:13px;min-height:50px;justify-content:start;padding:10px 17px;margin-top:12px;text-align:left}
+.answer:hover,.answer[aria-pressed=true]{background:#174457;border-color:var(--mint)}
+#response{margin-top:18px;color:#bcfaee}
+@media(max-width:960px){
+:root{--pad:4.5vw}.tile svg{display:none}.chapters{gap:10px}.pin span{font-size:13px;padding:6px 9px}
+.photo{width:80%;height:78%}.landing:after{background:linear-gradient(#041e3280,transparent 25%,transparent 53%,#061c29 78%)}
+.intro{top:41%}h1{font-size:clamp(53px,7.3vw,69px)}.tagline{max-width:310px}.toc button{font-size:13px}.controls{gap:0}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+:root{--pad:5vw}.landing{height:max(750px,100svh)}.brand{font-size:17px;gap:8px}.brand svg{width:35px}.tools{gap:8px}.glass{height:39px;min-width:39px}.glass.words{padding:0 12px;font-size:13px}
+.topbar{padding-top:18px}.glass.words svg{width:17px}
+.photo{width:102%;height:54%;top:0;right:-1.25%}.photo img{object-position:50% 68%}
+.landing:before{background:linear-gradient(#021727b3,transparent 17%,transparent 27%,#061c29 54%)}
+.landing:after{display:none}.intro{transform:none;top:43%}.kicker{font-size:14px;gap:8px}.kicker svg{width:21px}
+h1{font-size:clamp(31px,9vw,56px);margin-top:10px;letter-spacing:0}
+h1 br{display:none}.tagline{font-size:clamp(14px,3.65vw,18px);max-width:none;margin-top:10px}
+.launch{margin-top:18px}.primary{height:48px;font-size:16px;padding:0 23px}
+.length{font-size:15px}.pin i{height:23px}.pin span{font-size:12px}.pin:after{width:7px;height:7px}
+.chapterBox{bottom:3.6%;right:0}.chapters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 6px 0;scrollbar-width:none;margin-top:9px}
+.tile{flex:0 0 clamp(135px,38vw,220px);height:clamp(103px,14svh,163px);scroll-snap-align:start}
+.tile small{top:10px;left:10px;font-size:12px}.row{padding-right:var(--pad)}.row h2{font-size:16px}
+.row:after{content:"左右滑動選站";font-size:12px;color:var(--dim)}.tile:hover{transform:none}
+.player .topbar{padding-top:16px}.player .world{top:21%;height:46%;border-bottom:1px solid #ffffff15}
+.player .visual{object-fit:contain}.stage{background:#041722}.matte{display:none}
+.sceneTitle,.mark{top:calc(11% - 8px)}.sect{font-size:13px;margin-bottom:4px}
+.sceneTitle h2{font-size:clamp(23px,5.4vw,33px)}.mark{padding:4px 0;text-align:right;background:none;font-size:13px;max-width:46%}
+.mark strong{font-size:14px}.mark small{font-size:11px}
+.bottom{padding-bottom:max(12px,env(safe-area-inset-bottom));height:33%;display:flex;flex-direction:column;justify-content:end}
+.caption{font-size:18px;flex:1;display:flex;align-items:center;justify-content:center;margin:0 auto}.caption span{font-size:clamp(17px,4.6vw,22px);line-height:1.52;padding:0;background:transparent}
+.toc button{min-height:29px;font-size:clamp(11px,2.8vw,16px)}.toc small{display:none}
+.control{min-width:28px;height:36px}.control svg{width:19px}.play{width:39px;height:39px}.clock{font-size:12px;margin-left:1px}
+#rate{width:38px;font-size:14px}.credits{font-size:9px;letter-spacing:-.1px;text-align:center;margin-top:6px}
+.seek{height:25px;margin-top:1px}.back{padding:0 12px;font-size:14px}
+.swiper b{font-size:12px;top:23%}.knob{width:38px;height:38px}.swiper{height:100%}
+}
+@media(orientation:landscape) and (max-height:610px){
+.landing{height:max(460px,100svh)}.photo{width:78%;height:84%}.photo img{object-position:50% 70%}
+.landing:before{background:linear-gradient(90deg,#061c29 21%,#061c2970 48%,transparent 68%)}.landing:after{display:block;background:linear-gradient(#061c2966,transparent 30%,transparent 52%,#061c29 84%)}
+.intro{top:41%;transform:translateY(-50%)}.topbar,.player .topbar{padding-top:10px}.glass{height:35px;min-width:35px}.brand{font-size:16px}.brand svg{width:31px}
+.kicker,.tagline{display:none}h1{font-size:min(9.6vh,47px);margin:0}h1 br{display:block}.launch{margin-top:16px}.primary{height:42px;font-size:15px}.length{font-size:14px}.chapterBox{right:var(--pad);bottom:14px}
+.chapters{display:grid;padding:0;overflow:visible;gap:9px;margin-top:9px}.row:after{display:none}.row h2{font-size:15px}.tile{height:18vh;border-radius:10px;padding:8px}.tile b{font-size:13px}.tile small{top:6px;left:7px;padding:2px 5px;font-size:11px}.pin i{height:19px}
+.player .world{inset:0;height:auto}.player .visual{object-fit:cover}.matte{display:block}.bottom{height:auto;padding-bottom:8px}
+.sceneTitle,.mark{top:53px}.sceneTitle h2{font-size:20px}.mark{font-size:12px;max-width:45%;background:#07253296;padding:5px 12px}.mark strong{font-size:14px}.mark small{font-size:10px}.sect,.credits{display:none}.toc button{min-height:23px;font-size:12px}
+.caption{margin:0 auto 4px;min-height:30px}.caption span{background:#001722b8;font-size:16px;padding:4px 14px}
+.control,.play{height:33px}.play{width:33px}.seek{height:18px;margin:0}.clock{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:761px) and (min-aspect-ratio:5/4){.photo img{object-position:50% 87%}.pin i{height:clamp(25px,4.4vh,50px)}}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){
+  .intro{top:46%}.chapterBox{bottom:5.2%}.tile{height:clamp(106px,15.3svh,170px)}
+  .player .world{top:43%;height:clamp(35%,83vw,46%);transform:translateY(-50%)}
+  .player .visual{object-fit:cover}.mark{max-width:43%}
+  .sceneTitle h2{font-size:clamp(20px,5.5vw,33px)}
+  .player .world .stage:nth-child(2) .visual{object-position:43% 53%}
+}
+@media(max-width:365px){.mark{font-size:12px}.sceneTitle h2{font-size:18px}.mark small{max-width:115px;font-size:10px}.grp{gap:6px}.clock{font-size:11px}.brand{font-size:15px;letter-spacing:1px}.glass.words{padding:0 10px}.primary{height:44px}.kicker{font-size:13px}}
+@media(min-width:761px) and (max-width:1000px) and (min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){.photo{width:85%}.intro{top:39%}.pin{margin-top:50px}.intro h1{font-size:6.5vw}.landing:before{background:linear-gradient(90deg,#061c29 15%,#061c29af 33%, transparent 66%)}}
+@media (min-aspect-ratio:22/10){.photo img{object-position:50% 73%}}
+</style><link rel="stylesheet" href="tour.css"></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="s-play"><path fill="currentColor" stroke-width="1.5" d="M6 4.2q0-1.5 1.4-.8l13 7.7q1.3.8 0 1.7l-13 7.7Q6 21.2 6 19.7z"/></symbol>
+<symbol id="s-pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
+<symbol id="s-wave" viewBox="0 0 44 36"><path d="M3 10Q11 3 21 9T41 8M3 19q8-7 18-1t20-1M3 28q8-7 18-1t20-1"/></symbol>
+<symbol id="s-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="s-small" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>
+<symbol id="s-text" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="s-audio" viewBox="0 0 28 24"><path d="M2 10v4M7 6v12M12 2v20M17 7v10M22 4v16M27 10v4"/></symbol>
+<symbol id="s-head" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+<symbol id="s-arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="s-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="s-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="s-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="s-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5M21 10l-5 5"/></symbol>
+<symbol id="s-cc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 10a2.4 2.4 0 0 0-4 2 2.4 2.4 0 0 0 4 2m8-4a2.4 2.4 0 0 0-4 2 2.4 2.4 0 0 0 4 2"/></symbol>
+<symbol id="s-prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z" fill="currentColor"/></symbol>
+<symbol id="s-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z" fill="currentColor"/></symbol>
+<symbol id="s-split" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+<symbol id="s-orbit" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+<symbol id="s-flow" viewBox="0 0 24 24"><path d="M2 6q3-3 7 0t7 0 6 0M2 12q3-3 7 0t7 0 6 0M2 18q3-3 7 0t7 0 6 0"/></symbol></svg>
+<main id="home" class="landing">
+<div class="photo" id="photo"><img alt="從關渡方向俯瞰社子島、基隆河與淡水河" data-img="hero"></div>
+<header class="topbar"><div class="brand"><svg aria-hidden="true"><use href="#s-wave"/></svg>河流觀察室</div><nav class="modes" aria-label="切換模式"><button data-mode="guide"><svg aria-hidden="true"><use href="#s-head"/></svg>語音導覽</button><button data-mode="explore"><svg aria-hidden="true"><use href="#s-orbit"/></svg>自由探索</button><button data-mode="hydro"><svg aria-hidden="true"><use href="#s-flow"/></svg>水理模擬</button></nav><div class="tools"></div></header>
+<div class="intro"><div class="kicker"><svg aria-hidden="true"><use href="#s-audio"/></svg>社子島 3D 水環境探索</div>
+<h1>河水也會<br><span>倒著流嗎？</span></h1>
+<p class="tagline">跟著水流，探索兩河交會的社子島。</p>
+<div class="launch"><button class="primary" id="go"><svg aria-hidden="true"><use href="#s-play"/></svg>開始 3D 導覽</button><span class="length"><svg aria-hidden="true"><use href="#s-head"/></svg><span id="len"></span></span></div></div>
+<div class="chapterBox"><div class="row"><h2>導覽路線</h2><div class="trackline"></div>
+<a class="lite" href="tour-lite.html">影片版導覽 ↗</a></div><nav id="chapters" class="chapters" aria-label="選擇導覽起點"></nav></div>
+</main>
+<section class="player" id="player" hidden aria-label="河流語音導覽">
+
+<iframe id="river" title="社子島水系 3D 互動場景" allow="fullscreen"></iframe>
+<div class="matte"></div>
+<header class="topbar"><button id="homeBtn" class="glass back"><svg aria-hidden="true"><use href="#s-back"/></svg>回首頁</button><nav class="modes" aria-label="切換模式"><button data-mode="guide"><svg aria-hidden="true"><use href="#s-head"/></svg>語音導覽</button><button data-mode="explore"><svg aria-hidden="true"><use href="#s-orbit"/></svg>自由探索</button><button data-mode="hydro"><svg aria-hidden="true"><use href="#s-flow"/></svg>水理模擬</button></nav><div class="tools"></div></header>
+<div class="sceneTitle"><div class="sect" id="sect"></div><h2 id="place"></h2></div><div class="mark" id="mark"></div>
+<div class="bottom"><div class="caption" id="sub"><span id="line"></span></div>
+<nav class="toc" id="toc" aria-label="跳到其他導覽站"></nav>
+<div class="seek"><div class="rail" id="rail"><div class="progress" id="bar"></div></div><input aria-label="導覽進度" id="seek" type="range" value="0" min="0" step=".05"></div>
+<div class="controls"><div class="grp">
+<button class="control" id="prev" aria-label="上一站" title="上一站"><svg aria-hidden="true"><use href="#s-prev"/></svg></button>
+<button class="play" id="play" aria-label="播放"><svg aria-hidden="true"><use href="#s-play"/></svg></button>
+<button class="control" id="next" aria-label="下一站" title="下一站"><svg aria-hidden="true"><use href="#s-next"/></svg></button>
+<span class="clock" id="clock"></span></div>
+<div class="grp"><button id="rate" title="切換播放速度" class="control" aria-label="切換播放速度">1×</button>
+<button class="control" aria-pressed="true" id="cc" title="顯示或隱藏字幕" aria-label="顯示字幕"><svg aria-hidden="true"><use href="#s-cc"/></svg></button>
+<button class="control" id="mute" aria-label="靜音" title="靜音或開啟聲音"><svg aria-hidden="true"><use href="#s-sound"/></svg></button></div></div>
+<div class="credits">正射影像 © 內政部國土測繪中心　© OpenStreetMap contributors / ODbL</div></div>
+<div id="wait" hidden>
+<div class="spinner"></div><h2 id="status" role="status">正在載入 3D 場景</h2>
+<p>地形、橋梁與水理資料約 96 MB</p>
+<a href="tour-lite.html">改看影片版導覽 ↗</a></div></section>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dhead"><h2 id="dialogTitle"></h2><button class="glass" id="close" aria-label="關閉"><svg aria-hidden="true"><use href="#s-close"/></svg></button></div><div class="dbody" id="detail"></div></dialog>
+<audio id="speech" preload="auto"></audio>
+<script src="guide.js"></script><script src="tour.js"></script></body></html>

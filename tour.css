@@ -1,0 +1,69 @@
+/* Navigation is shared by the landing screen and all three modes. */
+.modes{display:flex;gap:4px;align-items:center;padding:4px;border-radius:32px;
+ background:#051b29b8;backdrop-filter:blur(16px);border:1px solid #d2fffa54}
+.modes button{gap:8px;font-size:15px;padding:10px 17px;font-weight:650;border-radius:27px;white-space:nowrap}
+.modes button:hover{background:#ffffff25}
+#home [data-mode=guide],.player .modes [aria-pressed=true]{color:#06353b;background:var(--mint)}
+.modes svg{width:18px;height:18px}
+.lite,#wait a{color:var(--dim);font-size:14px;text-decoration:none;letter-spacing:.04em}
+.lite:hover,#wait a:hover{color:var(--mint);text-decoration:underline}
+#home .modes{position:absolute;left:50%;transform:translateX(-50%)}
+.player{--head:72px}
+.player .topbar{height:var(--head);padding:0 2.3vw;background:#061d2a;border-bottom:1px solid #96d3cd38}
+.player .modes{border:none;background:#0f3040;position:absolute;left:50%;transform:translateX(-50%)}
+#river{position:absolute;inset:var(--head) 0 0;width:100%;height:calc(100% - var(--head));border:none;background:#112f40}
+.player[data-mode=guide] #river{pointer-events:none}
+.player:not([data-mode=guide]) :is(.matte,.sceneTitle,.mark,.bottom){display:none}
+.player .matte{display:block;top:var(--head);background:linear-gradient(180deg,#021320b0,transparent 25%,transparent 56%,#011621d9 82%,#011621)}
+.sceneTitle{top:calc(var(--head) + 3vh);left:4vw}
+.mark{top:calc(var(--head) + 3vh);right:4vw}
+.sceneTitle h2{font-size:clamp(24px,2.4vw,44px)}
+.player .bottom{padding:0 4vw max(12px,env(safe-area-inset-bottom));height:auto}
+.caption{min-height:54px;margin:0 auto 1.4vh}
+.caption span{padding:7px 20px;font-size:clamp(18px,1.75vw,31px);background:#011a28d9}
+#wait{position:absolute;inset:var(--head) 0 0;display:grid;place-content:center;justify-items:center;
+ background:radial-gradient(ellipse at 50% 30%,#104955,#061d2a 75%);text-align:center;padding:24px;z-index:4;gap:15px}
+#wait p{color:#b7d2d8}#wait a{margin-top:14px;text-decoration:underline}
+.spinner{width:45px;height:45px;border-radius:100%;border:3px solid #86f4dc36;border-top-color:var(--mint);animation:load 1s infinite linear}
+#wait.failed .spinner{display:none}
+@keyframes load{to{transform:rotate(360deg)}}
+@media(max-width:1000px){
+ .modes button{padding:10px 12px;font-size:14px}
+ .modes button svg{display:none}
+ .player .tools{gap:6px}
+ .brand{font-size:17px}
+ .topbar .glass.words{font-size:14px;padding:0 11px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #home .modes{top:calc(100% + 14px);width:max-content}
+ .modes button{font-size:14px;flex:1;padding:8px 12px}
+ .player{--head:108px}
+ .player .topbar{align-items:flex-start;padding:9px 4vw 0}
+ .player .topbar .glass{height:36px;min-width:36px}
+ .player .modes{bottom:9px;width:92%;max-width:450px}
+ .player .sceneTitle,.player .mark{top:calc(var(--head) + 15px)}
+ .player .sceneTitle h2{font-size:clamp(17px,4.45vw,26px)}
+ .player .sect{font-size:12px;margin-bottom:4px}
+ .player .mark{font-size:12px;max-width:43%;padding:6px 9px}
+ .player .mark strong{font-size:14px}.mark small{font-size:11px}
+ .player .caption{margin:0 auto 12px;min-height:65px}
+ .caption span{padding:5px 9px;font-size:17px}
+ .lite{font-size:12px;margin-right:4vw}.chapterBox .row:after{display:none}
+ .player .matte{background:linear-gradient(#031523bc,transparent 25%,transparent 50%,#021624 85%)}
+}
+@media(orientation:landscape) and (max-height:610px){
+ .player{--head:52px}
+ #home .modes,.player .modes{top:auto;bottom:auto;align-self:center;width:auto}
+ .player .topbar{align-items:center;padding:0 12px}
+ .modes button{font-size:12px;padding:6px 8px}
+ .glass.words svg,.modes svg{display:none}
+ .player .sceneTitle,.player .mark{top:calc(var(--head) + 8px)}
+ .player .sceneTitle h2{font-size:19px}
+ .player .caption{min-height:26px;margin:0 auto 2px}
+ .player .bottom{padding-bottom:5px}
+ .caption span{font-size:15px;padding:2px 11px}
+ .player .matte{background:linear-gradient(#03152395,transparent 35%,#0216240a 52%,#021624 95%)}
+}
+@media(max-width:620px) and (orientation:landscape){
+ .player .tools .words,.landing .tools .words,.brand svg{display:none}
+}
